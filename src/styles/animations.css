@@ -1,0 +1,105 @@
+/* 댄싱 메인 애니메이션 */
+@keyframes dance {
+  0%   { transform: rotate(-10deg) translateY(0px) scale(1); }
+  15%  { transform: rotate(10deg)  translateY(-22px) scale(1.06); }
+  30%  { transform: rotate(-8deg)  translateY(-4px) scale(0.97); }
+  45%  { transform: rotate(12deg)  translateY(-18px) scale(1.05); }
+  60%  { transform: rotate(-10deg) translateY(0px) scale(1); }
+  75%  { transform: rotate(8deg)   translateY(-14px) scale(1.04); }
+  90%  { transform: rotate(-6deg)  translateY(-2px) scale(0.98); }
+  100% { transform: rotate(-10deg) translateY(0px) scale(1); }
+}
+
+/* 그림자 애니메이션 */
+@keyframes shadow-pulse {
+  0%, 100% { transform: scaleX(1);   opacity: 0.25; }
+  25%, 75%  { transform: scaleX(0.7); opacity: 0.12; }
+  50%       { transform: scaleX(1);   opacity: 0.25; }
+}
+
+/* 음표 떠다니기 */
+@keyframes float-note {
+  0%   { transform: translateY(0) rotate(0deg);   opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 0.8; }
+  100% { transform: translateY(-90px) rotate(20deg); opacity: 0; }
+}
+
+/* 멈췄을 때 살짝 흔들림 */
+@keyframes idle-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50%       { transform: rotate(2deg); }
+}
+
+/* 배경 별 반짝임 */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50%       { opacity: 1;   transform: scale(1.2); }
+}
+
+/* --- 적용 클래스 --- */
+.dancing-cat-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dancing-cat {
+  will-change: transform;
+  transform-origin: center bottom;
+  transition: filter 0.3s ease;
+}
+
+.dancing-cat.dancing {
+  animation: dance var(--dance-duration, 1.2s) ease-in-out infinite;
+  filter: drop-shadow(0 8px 20px rgba(255, 160, 80, 0.5));
+}
+
+.dancing-cat.paused {
+  animation: idle-sway 3s ease-in-out infinite;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.15));
+}
+
+.cat-image {
+  width: 280px;
+  height: auto;
+  display: block;
+}
+
+/* 그림자 */
+.shadow {
+  width: 120px;
+  height: 18px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 50%;
+  margin-top: -10px;
+  filter: blur(4px);
+}
+
+.shadow.shadow-dancing {
+  animation: shadow-pulse var(--dance-duration, 1.2s) ease-in-out infinite;
+}
+
+/* 음표 */
+.music-notes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.note {
+  position: absolute;
+  font-size: 1.6rem;
+  color: #FF69B4;
+  animation: float-note 2s ease-out infinite;
+  text-shadow: 0 2px 6px rgba(255, 105, 180, 0.4);
+}
+
+.note-1 { left: -20px; top: 40%;  animation-delay: 0s;    color: #FF69B4; }
+.note-2 { right: -20px; top: 30%; animation-delay: 0.5s;  color: #FF8C00; }
+.note-3 { left: 10px;   top: 20%; animation-delay: 1s;    color: #9370DB; }
+.note-4 { right: 10px;  top: 50%; animation-delay: 1.5s;  color: #20B2AA; }

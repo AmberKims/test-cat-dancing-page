@@ -1,0 +1,208 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --primary: #FF69B4;
+  --secondary: #FFD700;
+  --accent: #9370DB;
+  --bg-from: #1a0533;
+  --bg-to: #0d1b4b;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', 'Apple SD Gothic Neo', sans-serif;
+  background: linear-gradient(135deg, var(--bg-from) 0%, var(--bg-to) 100%);
+  min-height: 100vh;
+  color: #fff;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* App layout */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 배경 장식 별들 */
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: white;
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+/* 헤더 */
+.app-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  z-index: 1;
+}
+
+.app-title {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 800;
+  background: linear-gradient(90deg, #FF69B4, #FFD700, #9370DB);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+.app-subtitle {
+  font-size: clamp(0.85rem, 2vw, 1rem);
+  color: rgba(255,255,255,0.6);
+  margin-top: 0.4rem;
+}
+
+/* 무대 */
+.stage {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 컨트롤 */
+.controls {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  z-index: 1;
+}
+
+.play-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 2.2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  letter-spacing: 0.3px;
+}
+
+.play-btn.playing {
+  background: linear-gradient(135deg, #FF69B4, #ff4da6);
+  color: white;
+  box-shadow: 0 6px 24px rgba(255, 105, 180, 0.5);
+}
+
+.play-btn.stopped {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  color: #1a0533;
+  box-shadow: 0 6px 24px rgba(255, 215, 0, 0.4);
+}
+
+.play-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.play-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.btn-icon {
+  font-size: 1.3rem;
+}
+
+/* 속도 */
+.speed-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.speed-label {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.6);
+  font-weight: 600;
+}
+
+.speed-buttons {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.speed-btn {
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  border: 2px solid rgba(255,255,255,0.2);
+  background: transparent;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.speed-btn.active {
+  border-color: #FF69B4;
+  color: #FF69B4;
+  background: rgba(255, 105, 180, 0.15);
+}
+
+.speed-btn:hover:not(.active) {
+  border-color: rgba(255,255,255,0.5);
+  color: white;
+}
+
+.hint {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.2px;
+}
+
+/* 반응형 */
+@media (max-width: 480px) {
+  .cat-image {
+    width: 180px !important;
+  }
+  .shadow {
+    width: 80px;
+  }
+  .play-btn {
+    padding: 0.75rem 1.8rem;
+    font-size: 1rem;
+  }
+  .app-header {
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) and (min-width: 481px) {
+  .cat-image {
+    width: 220px !important;
+  }
+  .shadow {
+    width: 100px;
+  }
+}
